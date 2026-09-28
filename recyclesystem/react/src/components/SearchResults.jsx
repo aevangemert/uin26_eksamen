@@ -2,6 +2,21 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import client from '../helpers/sanityClient'
 
+/*
+OVERSIKT:
+- 2x useState
+    1. results: [] - søkeresultater
+    2. loading: false - viser "Søker..."
+- useSearchParams
+- useEffect (q)
+    - spørringen skal kjøre på nytt hver gang søkeparameteren q endres,
+      uten q hadde den bare kjørt ved mount og ikke reagert på nye søk
+    - hvis q er tom kjøres ikke fetch -> resultatlisten tømmes
+- GROQ
+    - wildcard i GROQ-match - som % i SQL LIKE
+*/
+
+/*VISER SØKERESULTATER - lytter på URL-parameter q og søker i Sanity med GROQ match-operator*/
 export default function SearchResults() {
   const [searchParams] = useSearchParams()
   const q = searchParams.get('q') || ''
@@ -20,6 +35,7 @@ export default function SearchResults() {
       )]{
         _id, title, description, listingType, price, tradeWish, status
       } | order(title asc)`
+      /*term sendes med wildcards: *søkeord (q)* betyr "inneholder"*/
       const data = await client.fetch(query, { term: `*${q}*` })
       setResults(data)
       setLoading(false)

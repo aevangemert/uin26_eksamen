@@ -12,18 +12,22 @@ import NewProduct from './components/NewProduct'
 import SearchResults from './components/SearchResults'
 import './App.css'
 
+/*hjertet i prosjektet og binder alt sammen*/
 function App() {
   const [loggedInUser, setLoggedInUser] = useState(null)
 
   useEffect(() => {
-    // Only fetch if loggedInUser is not set
+    /*only fetch if loggedInUser is not set*/
     if (!loggedInUser) {
       const fetchUser = async () => {
         try {
+          /*henter bare første bruker - simulerer innlogging ved å bare hente første bruker i databasen,
+          her skulle man heller hatt et innloggingssystem med hashede passord og autentisering*/
           const query = `*[_type == "user"][0]{ _id, firstName, lastName }`
           const user = await client.fetch(query)
           setLoggedInUser(user)
         } catch (error) {
+          /*ikke bra med emojis i koden!!!*/
           console.error('❌ Error fetching logged in user:', error)
         }
       }
@@ -33,7 +37,10 @@ function App() {
 
   return (
     <Routes>
+      {/*Layout er nested route - den wrapper alle andre ruter
+      - loggedInUser -> løftet state, eies av app og sendes videre til Layout, Profile og NewProduct*/}
       <Route element={<Layout loggedInUser={loggedInUser} />}>
+      {/*Home and User byttes ut i Outlet*/}
         <Route path="/" element={<Home />} />
         <Route path="/users" element={<Users />} />
         <Route path="/product/:id" element={<Product />} />

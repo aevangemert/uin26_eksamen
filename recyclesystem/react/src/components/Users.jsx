@@ -2,11 +2,21 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import client from '../helpers/sanityClient'
 
+/*
+OVERSIKT:
+- useState, users: [] -> alle brukere fra sanity
+- useEffect
+- GROQ
+- ingen props
+*/
+
+/*OVERSIKT OVER ALLE BRUKERE - enkel liste hentet fra sanity, sortert alfabetisk på fornavn*/
 export default function Users() {
   const [users, setUsers] = useState([])
 
   useEffect(() => {
     const fetchUsers = async () => {
+      /*enkel GROQ-spørring, henter alle brukere og blir sortert alfabetisk på fornavn*/
       const query = `*[_type == "user"] | order(firstName asc){
         _id, firstName, lastName, city
       }`

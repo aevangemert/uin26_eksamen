@@ -4,7 +4,18 @@ const product = {
   type: 'document',
   fields: [
     { name: 'title', title: 'Tittel', type: 'string', validation: r => r.required() },
+     //SLUG
+    // {
+    //   name: 'slug',
+    //   title: 'Slug',
+    //   type: 'slug',
+    //   options: {
+    //     source: 'title'
+    //   },
+    //   validation: r => r.required()
+    // },
     { name: 'description', title: 'Beskrivelse', type: 'text' },
+   
 
     {
       name: 'image',
@@ -63,7 +74,7 @@ const product = {
     {
       name: 'price',
       title: 'Pris',
-      type: 'string',
+      type: 'number',
       hidden: ({ parent }) => parent?.listingType !== 'sale'
     },
 

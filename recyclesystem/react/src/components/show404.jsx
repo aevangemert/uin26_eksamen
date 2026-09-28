@@ -1,3 +1,14 @@
+
+/*
+OVERSIKT:
+- ingen state -> stateless!!!
+- ingen data
+- ingen props
+- ingen hooks
+- ikke alle react-komponenter trenger state -> ren presentasjonskonponent
+*/
+
+/*404-side -> vises når ingen rute matcher*/
 export default function Show404() {
     return (
         <div>

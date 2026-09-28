@@ -3,13 +3,32 @@ import { useParams, Link } from 'react-router-dom'
 import client from '../helpers/sanityClient'
 import './Profile.css'
 
+/*
+OVERSIKT:
+- useParams
+- 3x useState 
+    1. user: null -> brukerobjekt
+    2. lists: [] -> brukerens lister
+    3. products: [] -> aktive produkter
+- useEffect
+- isOwnProfile
+- GROQ
+    - count(products) -> innebygd groq funksjon - teller elementer i array, er effektiv 
+    da man ikke trenger å hente alle produktene bare for å telle dem
+*/
+
+
+/*BRUKERPROFIL - viser brukerinfo, aktive produkter og lister, skjuler privat info fra andre brukere*/
 export default function Profile({ loggedInUser }) {
   const { id } = useParams()
+  /*en variabel (ikke state) som sammenlignes med loggedInUser._id med id fra URL*/
   const isOwnProfile = loggedInUser && loggedInUser._id === id
   const [user, setUser] = useState(null)
   const [lists, setLists] = useState([])
   const [products, setProducts] = useState([])
 
+  /*useEffect - kjøres etter rendring, henter brukerdata, lister og produkter fra Sanity
+  kjøres på nytt hvis id i URL endres ([id] som dependency)*/
   useEffect(() => {
     const fetchProfile = async () => {
       const query = `{
@@ -31,6 +50,7 @@ export default function Profile({ loggedInUser }) {
     fetchProfile()
   }, [id])
 
+  /*guard-clause*/
   if (!user) return <p>Laster brukerprofil...</p>
 
   return (
@@ -64,6 +84,7 @@ export default function Profile({ loggedInUser }) {
         )}
       </section>
 
+      {/*lister-seksjonen vises kun for innlogget bruker på sin egen profil*/}
       {isOwnProfile && (
       <section>
         <h2>Lister ({lists.length})</h2>
